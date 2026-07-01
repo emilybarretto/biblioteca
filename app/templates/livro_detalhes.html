@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}{{ livro.titulo }} - BiblioTech{% endblock %}
+{% block content %}
+  <a href="{{ url_for('listar_livros') }}" class="btn btn-link mb-3 ps-0">&larr; Voltar ao acervo</a>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-start flex-wrap">
+        <div>
+          <h2>{{ livro.titulo }}</h2>
+          <h5 class="text-muted">{{ livro.autor }}</h5>
+        </div>
+
+        {% if current_user.is_authenticated and current_user.perfil == 'ADMIN' %}
+          <div class="d-flex gap-2">
+            <a href="{{ url_for('editar_livro', id=livro.id) }}" class="btn btn-outline-secondary">Editar</a>
+            <form method="post" action="{{ url_for('excluir_livro', id=livro.id) }}"
+                  onsubmit="return confirm('Excluir o livro {{ livro.titulo }}?');">
+              <button class="btn btn-outline-danger">Excluir</button>
+            </form>
+          </div>
+        {% endif %}
+      </div>
+
+      <hr>
+
+      <dl class="row">
+        <dt class="col-sm-3">ISBN</dt>
+        <dd class="col-sm-9">{{ livro.isbn }}</dd>
+
+        <dt class="col-sm-3">Categoria</dt>
+        <dd class="col-sm-9">{{ livro.categoria }}</dd>
+
+        <dt class="col-sm-3">Editora</dt>
+        <dd class="col-sm-9">{{ livro.editora }}</dd>
+
+        <dt class="col-sm-3">Ano</dt>
+        <dd class="col-sm-9">{{ livro.ano or 'Não informado' }}</dd>
+
+        <dt class="col-sm-3">Exemplares</dt>
+        <dd class="col-sm-9">
+          {{ livro.quantidade_disponivel }} disponível(is) de {{ livro.quantidade_total }} no total
+        </dd>
+      </dl>
+    </div>
+  </div>
+{% endblock %}

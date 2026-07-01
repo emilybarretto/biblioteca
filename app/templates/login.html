@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Login - BiblioTech{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card p-4">
+        <h3 class="mb-3">Entrar no BiblioTech</h3>
+        <form method="post" action="{{ url_for('login') }}" novalidate>
+          {{ form.csrf_token }}
+
+          <div class="mb-3">
+            {{ form.email.label(class="form-label") }}
+            {{ form.email(class="form-control") }}
+            {% for erro in form.email.errors %}
+              <div class="text-danger small">{{ erro }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-3">
+            {{ form.senha.label(class="form-label") }}
+            {{ form.senha(class="form-control") }}
+            {% for erro in form.senha.errors %}
+              <div class="text-danger small">{{ erro }}</div>
+            {% endfor %}
+          </div>
+
+          {{ form.submit(class="btn btn-primary w-100") }}
+        </form>
+        <p class="mt-3 text-muted small mb-0">
+          Não possui conta? Apenas o bibliotecário (Administrador) pode cadastrar novos usuários.
+        </p>
+      </div>
+    </div>
+  </div>
+{% endblock %}

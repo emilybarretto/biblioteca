@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Meu Painel - BiblioTech{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Olá, {{ current_user.nome }}!</h3>
+    <a href="{{ url_for('nova_solicitacao') }}" class="btn btn-primary">+ Solicitar Aquisição de Novo Livro</a>
+  </div>
+
+  <h5 class="mt-4">Meus Empréstimos</h5>
+  <div class="table-responsive mb-4">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Livro</th>
+          <th>Empréstimo</th>
+          <th>Devolução Prevista</th>
+          <th>Situação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for emprestimo in emprestimos %}
+          <tr class="{{ 'table-danger' if emprestimo.esta_atrasado else '' }}">
+            <td>{{ emprestimo.livro.titulo }}</td>
+            <td>{{ emprestimo.data_emprestimo.strftime('%d/%m/%Y') }}</td>
+            <td>{{ emprestimo.data_prevista.strftime('%d/%m/%Y') }}</td>
+            <td>
+              {% if emprestimo.status == 'DEVOLVIDO' %}
+                <span class="badge bg-success">Devolvido</span>
+              {% elif emprestimo.esta_atrasado %}
+                <span class="badge bg-danger">Atrasado</span>
+              {% else %}
+                <span class="badge bg-warning text-dark">Em andamento</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="text-center text-muted">Você ainda não realizou nenhum empréstimo.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h5>Minhas Solicitações de Aquisição</h5>
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Título Sugerido</th>
+          <th>Autor</th>
+          <th>Data</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for solicitacao in solicitacoes %}
+          <tr>
+            <td>{{ solicitacao.titulo_livro }}</td>
+            <td>{{ solicitacao.autor or '-' }}</td>
+            <td>{{ solicitacao.data_solicitacao.strftime('%d/%m/%Y') }}</td>
+            <td>
+              <span class="badge bg-{{ 'success' if solicitacao.status == 'APROVADA' else ('danger' if solicitacao.status == 'REJEITADA' else 'secondary') }}">
+                {{ solicitacao.status }}
+              </span>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="text-center text-muted">Nenhuma solicitação enviada ainda.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

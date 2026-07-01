@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Solicitações de Aquisição - BiblioTech{% endblock %}
+{% block content %}
+  <h3 class="mb-3">Solicitações de Aquisição de Livros</h3>
+  <p class="text-muted">Sugestões enviadas pelos professores para avaliação do bibliotecário.</p>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Título Sugerido</th>
+          <th>Autor</th>
+          <th>Professor</th>
+          <th>Observação</th>
+          <th>Data</th>
+          <th>Status</th>
+          <th class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for solicitacao in solicitacoes %}
+          <tr>
+            <td>{{ solicitacao.titulo_livro }}</td>
+            <td>{{ solicitacao.autor or '-' }}</td>
+            <td>{{ solicitacao.professor.nome }}</td>
+            <td>{{ solicitacao.observacao or '-' }}</td>
+            <td>{{ solicitacao.data_solicitacao.strftime('%d/%m/%Y') }}</td>
+            <td>
+              <span class="badge bg-{{ 'success' if solicitacao.status == 'APROVADA' else ('danger' if solicitacao.status == 'REJEITADA' else 'secondary') }}">
+                {{ solicitacao.status }}
+              </span>
+            </td>
+            <td class="text-end">
+              {% if solicitacao.status == 'PENDENTE' %}
+                <form method="post" action="{{ url_for('aprovar_solicitacao', id=solicitacao.id) }}" class="d-inline">
+                  <button class="btn btn-sm btn-outline-success">Aprovar</button>
+                </form>
+                <form method="post" action="{{ url_for('rejeitar_solicitacao', id=solicitacao.id) }}" class="d-inline">
+                  <button class="btn btn-sm btn-outline-danger">Rejeitar</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center text-muted">Nenhuma solicitação enviada ainda.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

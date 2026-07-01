@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Empréstimos - BiblioTech{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Empréstimos Ativos</h3>
+    <div class="d-flex gap-2">
+      <a href="{{ url_for('historico_emprestimos') }}" class="btn btn-outline-secondary">Histórico</a>
+      <a href="{{ url_for('novo_emprestimo') }}" class="btn btn-primary">+ Novo Empréstimo</a>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Livro</th>
+          <th>Usuário</th>
+          <th>Perfil</th>
+          <th>Empréstimo</th>
+          <th>Devolução Prevista</th>
+          <th>Situação</th>
+          <th class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for emprestimo in emprestimos %}
+          <tr class="{{ 'table-danger' if emprestimo.esta_atrasado else '' }}">
+            <td>{{ emprestimo.livro.titulo }}</td>
+            <td>{{ emprestimo.usuario.nome }}</td>
+            <td>{{ emprestimo.usuario.perfil }}</td>
+            <td>{{ emprestimo.data_emprestimo.strftime('%d/%m/%Y') }}</td>
+            <td>{{ emprestimo.data_prevista.strftime('%d/%m/%Y') }}</td>
+            <td>
+              {% if emprestimo.esta_atrasado %}
+                <span class="badge bg-danger">Atrasado ({{ emprestimo.dias_atraso }} dia(s))</span>
+              {% else %}
+                <span class="badge bg-success">No prazo</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <form method="post" action="{{ url_for('devolver_emprestimo', id=emprestimo.id) }}" class="d-inline">
+                <button class="btn btn-sm btn-outline-primary">Registrar Devolução</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center text-muted">Nenhum empréstimo ativo no momento.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

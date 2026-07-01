@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Relatório Estatístico - BiblioTech{% endblock %}
+{% block content %}
+  <h3 class="mb-4">Relatório Estatístico</h3>
+  <div class="d-flex justify-content-end mb-3 no-print">
+  <button onclick="window.print()" class="btn btn-outline-primary">🖨️ Imprimir Relatório</button>
+</div>
+
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="card text-center p-3">
+        <h6 class="text-muted">Empréstimos Ativos (livros na rua)</h6>
+        <h2>{{ total_emprestimos_ativos }}</h2>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center p-3">
+        <h6 class="text-muted">Usuários com Atraso</h6>
+        <h2>{{ usuarios_atrasados|length }}</h2>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center p-3">
+        <h6 class="text-muted">Categorias Cadastradas</h6>
+        <h2>{{ livros_por_categoria|length }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <h5>Quantidade de Livros por Categoria</h5>
+      <table class="table table-striped">
+        <thead>
+          <tr><th>Categoria</th><th class="text-end">Títulos</th></tr>
+        </thead>
+        <tbody>
+          {% for categoria, total in livros_por_categoria %}
+            <tr><td>{{ categoria }}</td><td class="text-end">{{ total }}</td></tr>
+          {% else %}
+            <tr><td colspan="2" class="text-center text-muted">Nenhum livro cadastrado.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <h5>Usuários com Livros em Atraso</h5>
+      <table class="table table-striped">
+        <thead>
+          <tr><th>Usuário</th><th>Livro</th><th class="text-end">Dias de Atraso</th></tr>
+        </thead>
+        <tbody>
+          {% for emprestimo in usuarios_atrasados %}
+            <tr>
+              <td>{{ emprestimo.usuario.nome }}</td>
+              <td>{{ emprestimo.livro.titulo }}</td>
+              <td class="text-end">{{ emprestimo.dias_atraso }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3" class="text-center text-muted">Nenhum atraso no momento. 🎉</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

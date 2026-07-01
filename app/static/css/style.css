@@ -1,0 +1,165 @@
+/* ============================================
+   BiblioTech — Tokens visuais
+   ============================================ */
+:root {
+  --cor-fundo: #F7F3E9;
+  --cor-fundo-alt: #EFE8D8;
+  --cor-tinta: #1B2A4A;
+  --cor-tinta-clara: #33456B;
+  --cor-destaque: #C97B3D;
+  --cor-destaque-hover: #B4652A;
+  --cor-disponivel: #4C7A66;
+  --cor-atraso: #B54834;
+  --cor-texto: #2A2A2A;
+  --cor-texto-suave: #6B6558;
+  --fonte-titulo: 'Lora', Georgia, serif;
+  --fonte-corpo: 'Inter', -apple-system, sans-serif;
+  --raio: 10px;
+  --sombra: 0 2px 10px rgba(27, 42, 74, 0.08);
+  --sombra-hover: 0 8px 24px rgba(27, 42, 74, 0.16);
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-corpo);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--fonte-titulo);
+  color: var(--cor-tinta);
+}
+
+.navbar-brand {
+  font-family: var(--fonte-titulo);
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* Navbar */
+.navbar.bg-primary {
+  background-color: var(--cor-tinta) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.navbar .nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-weight: 500;
+  letter-spacing: .02em;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color .15s ease, border-color .15s ease;
+}
+.navbar .nav-link:hover {
+  color: #fff !important;
+  border-bottom-color: var(--cor-destaque);
+}
+
+/* Botões */
+.btn-primary {
+  background-color: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background-color: var(--cor-destaque-hover);
+  border-color: var(--cor-destaque-hover);
+}
+.btn-outline-primary, .btn-outline-secondary {
+  border-color: var(--cor-tinta);
+  color: var(--cor-tinta);
+}
+.btn-outline-primary:hover, .btn-outline-secondary:hover {
+  background-color: var(--cor-tinta);
+  color: #fff;
+}
+
+/* ============================================
+   Cards de livro (grade do acervo)
+   ============================================ */
+.livro-card {
+  background: #fff;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  border-left: 6px solid var(--spine-color, var(--cor-destaque));
+  transition: transform .18s ease, box-shadow .18s ease;
+  overflow: hidden;
+  height: 100%;
+}
+.livro-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+.livro-card .card-body { padding: 1.25rem; }
+.livro-card .card-title {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  margin-bottom: .15rem;
+}
+.livro-card .card-subtitle { color: var(--cor-texto-suave); font-size: .9rem; }
+
+.badge-categoria {
+  background-color: var(--cor-fundo-alt);
+  color: var(--cor-tinta);
+  font-weight: 600;
+  font-size: .72rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  padding: .3rem .6rem;
+}
+
+.badge-disponivel { background-color: var(--cor-disponivel); }
+.badge-indisponivel { background-color: var(--cor-atraso); }
+
+/* Paleta de "lombadas" por categoria — 6 tons variados */
+.spine-0 { --spine-color: #C97B3D; }
+.spine-1 { --spine-color: #4C7A66; }
+.spine-2 { --spine-color: #6B4C9A; }
+.spine-3 { --spine-color: #1B2A4A; }
+.spine-4 { --spine-color: #B54834; }
+.spine-5 { --spine-color: #2A7A8C; }
+
+/* ============================================
+   Dashboard / cards de estatística
+   ============================================ */
+.stat-card {
+  background: #fff;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 1.5rem;
+  border-top: 4px solid var(--cor-destaque);
+  text-align: center;
+}
+.stat-card h2 {
+  font-size: 2.4rem;
+  margin: .25rem 0 0;
+  color: var(--cor-tinta);
+}
+.stat-card .stat-label {
+  font-family: var(--fonte-corpo);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--cor-texto-suave);
+  font-weight: 600;
+}
+
+/* Cards genéricos (login, forms) */
+.card {
+  border: none;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+/* Tabelas */
+.table thead { background-color: var(--cor-fundo-alt); }
+.table thead th { color: var(--cor-tinta); font-weight: 700; border-bottom: none; }
+
+/* ============================================
+   Impressão (usado no Relatório)
+   ============================================ */
+@media print {
+  .navbar, .btn, form button, .no-print { display: none !important; }
+  main { margin: 0 !important; }
+  body { background: #fff !important; }
+  .stat-card, .card { box-shadow: none !important; border: 1px solid #ccc !important; }
+}

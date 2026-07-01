@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Histórico de Empréstimos - BiblioTech{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Histórico Completo de Empréstimos</h3>
+    <a href="{{ url_for('listar_emprestimos') }}" class="btn btn-outline-secondary">Voltar aos ativos</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Livro</th>
+          <th>Usuário</th>
+          <th>Empréstimo</th>
+          <th>Previsão</th>
+          <th>Devolução</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for emprestimo in emprestimos %}
+          <tr>
+            <td>{{ emprestimo.livro.titulo }}</td>
+            <td>{{ emprestimo.usuario.nome }}</td>
+            <td>{{ emprestimo.data_emprestimo.strftime('%d/%m/%Y') }}</td>
+            <td>{{ emprestimo.data_prevista.strftime('%d/%m/%Y') }}</td>
+            <td>{{ emprestimo.data_devolucao.strftime('%d/%m/%Y') if emprestimo.data_devolucao else '-' }}</td>
+            <td>
+              <span class="badge bg-{{ 'success' if emprestimo.status == 'DEVOLVIDO' else ('danger' if emprestimo.status == 'ATRASADO' else 'warning') }}">
+                {{ emprestimo.status }}
+              </span>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-center text-muted">Nenhum empréstimo registrado.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

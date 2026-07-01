@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Novo Empréstimo - BiblioTech{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h3 class="mb-3">Registrar Empréstimo</h3>
+        <form method="post" novalidate>
+          {{ form.csrf_token }}
+
+          <div class="mb-3">
+            {{ form.usuario_id.label(class="form-label") }}
+            {{ form.usuario_id(class="form-select") }}
+            {% for erro in form.usuario_id.errors %}<div class="text-danger small">{{ erro }}</div>{% endfor %}
+          </div>
+
+          <div class="mb-3">
+            {{ form.livro_id.label(class="form-label") }}
+            {{ form.livro_id(class="form-select") }}
+            {% for erro in form.livro_id.errors %}<div class="text-danger small">{{ erro }}</div>{% endfor %}
+          </div>
+
+          <p class="text-muted small">
+            O prazo de devolução é calculado automaticamente: 7 dias para alunos e 15 dias para professores.
+            Alunos podem ter até 3 empréstimos simultâneos e professores até 5.
+          </p>
+
+          <div class="d-flex gap-2">
+            {{ form.submit(class="btn btn-primary") }}
+            <a href="{{ url_for('listar_emprestimos') }}" class="btn btn-outline-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

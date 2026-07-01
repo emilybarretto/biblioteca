@@ -1,0 +1,14 @@
+venv/
+.venv/
+biblioTech/
+env/
+
+__pycache__/
+*.pyc
+*.pyo
+
+.env
+.vscode/
+.DS_Store
+instance/
+*.db

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Meu Painel - BiblioTech{% endblock %}
+{% block content %}
+  <h3 class="mb-3">Olá, {{ current_user.nome }}!</h3>
+  <p class="text-muted">Aqui estão os livros que você está utilizando no momento e seu histórico de empréstimos.</p>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Livro</th>
+          <th>Empréstimo</th>
+          <th>Devolução Prevista</th>
+          <th>Situação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for emprestimo in emprestimos %}
+          <tr class="{{ 'table-danger' if emprestimo.esta_atrasado else '' }}">
+            <td>{{ emprestimo.livro.titulo }}</td>
+            <td>{{ emprestimo.data_emprestimo.strftime('%d/%m/%Y') }}</td>
+            <td>{{ emprestimo.data_prevista.strftime('%d/%m/%Y') }}</td>
+            <td>
+              {% if emprestimo.status == 'DEVOLVIDO' %}
+                <span class="badge bg-success">Devolvido em {{ emprestimo.data_devolucao.strftime('%d/%m/%Y') }}</span>
+              {% elif emprestimo.esta_atrasado %}
+                <span class="badge bg-danger">Atrasado ({{ emprestimo.dias_atraso }} dia(s))</span>
+              {% else %}
+                <span class="badge bg-warning text-dark">Em andamento</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="text-center text-muted">Você ainda não realizou nenhum empréstimo.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Acervo - BiblioTech{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h3>Acervo de Livros</h3>
+    <div class="d-flex gap-2">
+      {% if current_user.is_authenticated and current_user.perfil == 'ADMIN' %}
+        <a href="{{ url_for('exportar_livros_pdf') }}" class="btn btn-outline-secondary">Exportar PDF</a>
+        <a href="{{ url_for('novo_livro') }}" class="btn btn-primary">+ Novo Livro</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+      <input type="text" name="titulo" value="{{ titulo }}" class="form-control" placeholder="Buscar por título...">
+    </div>
+    <div class="col-md-4">
+      <select name="categoria" class="form-select">
+        <option value="">Todas as categorias</option>
+        {% for cat in categorias %}
+          <option value="{{ cat }}" {% if cat == categoria_selecionada %}selected{% endif %}>{{ cat }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <button class="btn btn-primary w-100">Filtrar</button>
+    </div>
+  </form>
+
+<div class="row">
+    {% for livro in livros %}
+      <div class="col-md-4 col-lg-3 mb-4">
+        <div class="livro-card spine-{{ loop.index0 % 6 }}">
+          <div class="card-body">
+            <span class="badge badge-categoria mb-2">{{ livro.categoria }}</span>
+            <h5 class="card-title">{{ livro.titulo }}</h5>
+            <h6 class="card-subtitle mb-2">{{ livro.autor }}</h6>
+            <p class="small text-muted mb-2">{{ livro.editora }}{% if livro.ano %} · {{ livro.ano }}{% endif %}</p>
+            <p class="mb-3">
+              {% if livro.quantidade_disponivel > 0 %}
+                <span class="badge badge-disponivel">{{ livro.quantidade_disponivel }} disponível(is)</span>
+              {% else %}
+                <span class="badge badge-indisponivel">Indisponível</span>
+              {% endif %}
+            </p>
+            <a href="{{ url_for('detalhes_livro', id=livro.id) }}" class="btn btn-sm btn-outline-primary w-100">Ver detalhes</a>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <p class="text-muted">Nenhum livro encontrado.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
